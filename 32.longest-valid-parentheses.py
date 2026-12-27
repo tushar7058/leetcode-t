@@ -7,8 +7,33 @@
 # @lc code=start
 class Solution:
     def longestValidParentheses(self, s: str) -> int:
-        pass
-        
+        # for empty string
+        if s == "":
+            return 0
+
+        # stack + index tracking
+        sstack = [-1]
+        maxlength = 0
+
+        for index , char in enumerate(s):
+            if char== "(":
+                sstack.append(index)
+
+            else:
+                sstack.pop()
+
+                if not sstack:
+                    sstack.append(index)
+                else:
+                    lenght =index-sstack[-1]
+                    maxlength = max(maxlength,lenght)
+
+        return maxlength
+
+
+
+
+
 
 
         
